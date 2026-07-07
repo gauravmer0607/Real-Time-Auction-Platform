@@ -8,6 +8,7 @@ dotenv.config();
 
 import errorHandler from './middleware/errorHandler.js';
 import authRoutes from './routes/authRoutes.js';
+import auctionRoutes from './routes/auctionRoutes.js';
 
 const app = express();
 
@@ -24,6 +25,8 @@ app.get('/api/v1/health', (req, res) => {
 
 // Bind Active Authentication Endpoints
 app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/auctions', auctionRoutes);
+
 app.use(errorHandler);
 
 export default app;
