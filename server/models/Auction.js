@@ -4,69 +4,81 @@ const AuctionSchema = new mongoose.Schema(
   {
     title: {
       type: String,
-      required: [true, 'An auction item title heading must be declared'],
+      required: [true, 'Title is required.'],
       trim: true,
-      maxlength: [100, 'Title cannot stretch past a 100 character threshold'],
+      maxlength: [100, 'Title cannot exceed 100 characters.'],
     },
+
     description: {
       type: String,
-      required: [true, 'Please supply item condition details and description text'],
-      maxlength: [2000, 'Description bound locked to 2000 characters maximum'],
+      required: [true, 'Description is required.'],
+      maxlength: [2000, 'Description cannot exceed 2000 characters.'],
     },
+
     category: {
       type: String,
-      required: [true, 'An inventory taxonomy category assignment is mandatory'],
+      required: [true, 'Category is required.'],
       index: true,
     },
+
     images: {
       type: [String],
       validate: [
         (val) => val.length > 0,
-        'Provide at least one media asset visual link representation for buyers',
+        'At least one image is required.',
       ],
     },
+
     startingPrice: {
       type: Number,
-      required: [true, 'Set base starting auction entry price threshold valuation'],
-      min: [0, 'Base evaluation matrix starting prices cannot drop below zero'],
+      required: [true, 'Starting price is required.'],
+      min: [0, 'Starting price cannot be negative.'],
     },
+
     reservePrice: {
       type: Number,
-      default: 0, // The minimum price a seller will accept. If not met, auction fails.
+      default: 0, // Minimum price the seller is willing to accept
     },
+
     currentBid: {
       type: Number,
       default: function () {
         return this.startingPrice;
       },
     },
+
     highestBidder: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
       default: null,
     },
+
     seller: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
       required: true,
       index: true,
     },
+
     startTime: {
       type: Date,
-      required: [true, 'Declare when live network bidding window begins'],
+      required: [true, 'Start time is required.'],
       default: Date.now,
     },
+
     endTime: {
       type: Date,
-      required: [true, 'A strict conclusion final close timestamp must be recorded'],
+      required: [true, 'End time is required.'],
       index: true,
     },
+
     status: {
       type: String,
       enum: ['pending', 'live', 'completed', 'cancelled'],
       default: 'pending',
       index: true,
     },
+
     totalBidsCount: {
       type: Number,
       default: 0,
@@ -77,7 +89,7 @@ const AuctionSchema = new mongoose.Schema(
   }
 );
 
-// Compound indexing targeting compound lookups safely
+// Optimize queries for active and ending auctions
 AuctionSchema.index({ status: 1, endTime: 1 });
 
 export default mongoose.model('Auction', AuctionSchema);

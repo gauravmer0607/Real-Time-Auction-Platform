@@ -4,9 +4,10 @@ import logger from "../utils/logger.js";
 const connectDB = async () => {
   try {
     const conn = await mongoose.connect(process.env.MONGO_URI);
-    logger.info(`MongoDB Cluster Connected: ${conn.connection.host}`);
+
+    logger.info(`MongoDB connected: ${conn.connection.host}`);
   } catch (error) {
-    logger.error(`MongoDB Connectivity Breakdown: ${error.message}`);
+    logger.error(`Failed to connect to MongoDB: ${error.message}`);
     process.exit(1);
   }
 };

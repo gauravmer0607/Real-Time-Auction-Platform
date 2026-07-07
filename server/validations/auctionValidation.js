@@ -8,14 +8,11 @@ export const validateCreateAuction = (data) => {
     startingPrice: Joi.number().min(0).required(),
     reservePrice: Joi.number().min(0).optional(),
     startTime: Joi.date().greater("now").optional(),
-    endTime: Joi.date()
-      .greater(Joi.ref("startTime"))
-      .required()
-      .messages({
-        "date.greater":
-          '"endTime" must follow the designated start timestamp context',
-      }),
+    endTime: Joi.date().greater(Joi.ref("startTime")).required().messages({
+      "date.greater": '"endTime" must be after "startTime".',
+    }),
   });
+
   return schema.validate(data);
 };
 
@@ -26,5 +23,6 @@ export const validateUpdateAuction = (data) => {
     category: Joi.string().optional(),
     reservePrice: Joi.number().min(0).optional(),
   });
+
   return schema.validate(data);
 };

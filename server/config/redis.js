@@ -5,16 +5,27 @@ const redisClient = createClient({
   url: process.env.REDIS_URL,
 });
 
-redisClient.on('connect', () => logger.info('Redis Node Initializing...'));
-redisClient.on('ready', () => logger.info('Redis Client Securely Tied to Memory Mesh.'));
-redisClient.on('error', (err) => logger.error(`Redis Operational Exception: ${err.message}`));
-redisClient.on('end', () => logger.warn('Redis Connection Disconnected.'));
+redisClient.on("connect", () => {
+  logger.info("Connecting to Redis...");
+});
+
+redisClient.on("ready", () => {
+  logger.info("Redis connection established.");
+});
+
+redisClient.on("error", (err) => {
+  logger.error(`Redis error: ${err.message}`);
+});
+
+redisClient.on("end", () => {
+  logger.warn("Redis connection closed.");
+});
 
 const connectRedis = async () => {
   try {
     await redisClient.connect();
   } catch (error) {
-    logger.error(`Could not establish Redis baseline connectivity: ${error.message}`);
+    logger.error(`Failed to connect to Redis: ${error.message}`);
   }
 };
 
