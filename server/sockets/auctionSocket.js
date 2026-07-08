@@ -3,10 +3,13 @@ import {
   trackRoomOccupancy,
   getAuctionCacheMetrics,
 } from "../services/redisService.js";
+import { mountBidSocketHandlers } from './bidSocket.js';
 
 export const handleAuctionSockets = (io) => {
   io.on("connection", (socket) => {
     logger.info(`Socket connected: ${socket.user.id} (${socket.id})`);
+
+    mountBidSocketHandlers(io, socket);
 
     // Join an auction room
     socket.on("joinAuction", async ({ auctionId }) => {

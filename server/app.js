@@ -9,6 +9,7 @@ dotenv.config();
 import errorHandler from './middleware/errorHandler.js';
 import authRoutes from './routes/authRoutes.js';
 import auctionRoutes from './routes/auctionRoutes.js';
+import bidRoutes from './routes/bidRoutes.js';
 
 const app = express();
 
@@ -28,6 +29,7 @@ app.get('/api/v1/health', (req, res) => {
 // Routes
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/auctions', auctionRoutes);
+app.use('/api/v1/bids', bidRoutes);
 
 // Error handler
 app.use(errorHandler);
